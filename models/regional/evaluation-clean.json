@@ -1,0 +1,26 @@
+{
+  "checkpoint_sha256": "63ebd4ede4cfbff1aefe7a3a30c8ac1dd8f0d86e6a1d73b1d56feb4ac7acce6c",
+  "dataset_fingerprint": "ec982b7cd5b299e0ce4b636119cdffd66dfdddbc1eba35fd92552ccffa92b7ae",
+  "evaluation_role": "development_validation",
+  "inference_policy": {
+    "name": "d4_ensemble_probability_mean",
+    "temperature": 1.0,
+    "prior_tau": 0.35
+  },
+  "membership_sha256": "48cf0eab6a880ef22a24da50d68cb77ccdef3197ad5bc72fe9d851d9ede2eeab",
+  "source_score_sha256": "e4275b138903f3fa196bc49ae73dc7d2ce6cf3c781f2675190dd6e5cea64cabe",
+  "metrics": {
+    "samples": 15497,
+    "correct": 14283,
+    "accuracy": 0.9216622572110731,
+    "macro_label_count": 125,
+    "macro_f1": 0.7527652806480583,
+    "macro_precision": 0.7522081478941299,
+    "macro_recall": 0.7631573983912131,
+    "weighted_f1": 0.9219435563949365,
+    "wrong_crop": 624,
+    "right_crop_wrong_condition": 590,
+    "wrong_at_score_at_least_0_90": 100
+  },
+  "refinement_minutes": 15.3
+}

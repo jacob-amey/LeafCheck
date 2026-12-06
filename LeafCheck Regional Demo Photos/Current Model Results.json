@@ -1,0 +1,260 @@
+{
+  "generated_at_utc": "2026-12-06T19:15:24.446569+00:00",
+  "model_version": "leafcheck125-regional-v1",
+  "recipe": "capture_quality_ensemble4_prior035",
+  "checkpoint_sha256": "63ebd4ede4cfbff1aefe7a3a30c8ac1dd8f0d86e6a1d73b1d56feb4ac7acce6c",
+  "manifest_sha256": "461cfc326dba28888674039d018f70a54479c24321da9589ba1acbbf4dc56e19",
+  "note": "Demonstration replay only; not an independent accuracy estimate. Sources.csv and filename tiers describe the original source run.",
+  "photos": [
+    {
+      "filename": "01-high-soybean-downy-mildew.jpg",
+      "sha256": "469cb304e472cf9718fb6fd867951f43d23d3a78fcfd775fa6ab17b18a867ef0",
+      "source_label": "soybean__downy_mildew",
+      "automatic_label": "soybean__downy_mildew",
+      "automatic_score": 0.9797396063804626,
+      "automatic_correct": true,
+      "known_crop_label": "soybean__downy_mildew",
+      "known_crop_score": 0.9797396063804626,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "soybean__downy_mildew",
+          "score": 0.9797396063804626
+        },
+        {
+          "label": "zucchini__healthy",
+          "score": 0.01257467083632946
+        },
+        {
+          "label": "grape__downy_mildew",
+          "score": 0.004401534795761108
+        }
+      ]
+    },
+    {
+      "filename": "02-high-carrot-alternaria-leaf-blight.jpg",
+      "sha256": "9112f293509a63cbbf4f519516f64109fb6380532af27a0d6a38f93fd33d24d7",
+      "source_label": "carrot__alternaria_leaf_blight",
+      "automatic_label": "carrot__alternaria_leaf_blight",
+      "automatic_score": 0.9957958459854126,
+      "automatic_correct": true,
+      "known_crop_label": "carrot__alternaria_leaf_blight",
+      "known_crop_score": 0.9957958459854126,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "carrot__alternaria_leaf_blight",
+          "score": 0.9957958459854126
+        },
+        {
+          "label": "rice__brown_spot",
+          "score": 0.001976646948605776
+        },
+        {
+          "label": "tomato__yellow_leaf_curl_virus",
+          "score": 0.001023931778036058
+        }
+      ]
+    },
+    {
+      "filename": "03-high-corn-smut.jpg",
+      "sha256": "5226e7a360136fa80339e90e2c0902e790038b1d07685f22f4319716c6ad3d7d",
+      "source_label": "corn__smut",
+      "automatic_label": "corn__smut",
+      "automatic_score": 0.8024942278862,
+      "automatic_correct": true,
+      "known_crop_label": "corn__smut",
+      "known_crop_score": 0.8024942278862,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "corn__smut",
+          "score": 0.8024942278862
+        },
+        {
+          "label": "bell_pepper__blossom_end_rot",
+          "score": 0.09289731085300446
+        },
+        {
+          "label": "cabbage__black_rot",
+          "score": 0.025295166298747063
+        }
+      ]
+    },
+    {
+      "filename": "04-high-peach-leaf-curl.jpg",
+      "sha256": "5a4d182fed9fa14c0ae576fba117e8599973e4e61ab6a99f3c1147c977ccd119",
+      "source_label": "peach__leaf_curl",
+      "automatic_label": "peach__leaf_curl",
+      "automatic_score": 0.7920381426811218,
+      "automatic_correct": true,
+      "known_crop_label": "peach__leaf_curl",
+      "known_crop_score": 0.7920381426811218,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "peach__leaf_curl",
+          "score": 0.7920381426811218
+        },
+        {
+          "label": "blueberry__scorch",
+          "score": 0.14440545439720154
+        },
+        {
+          "label": "grape__leafroll_disease",
+          "score": 0.01586286351084709
+        }
+      ]
+    },
+    {
+      "filename": "05-high-strawberry-leaf-scorch.jpg",
+      "sha256": "5c2a12c3e98f07b15a550e195ba1d17a71038432108a22a34c881a7ebb6e53fe",
+      "source_label": "strawberry__leaf_scorch",
+      "automatic_label": "strawberry__leaf_scorch",
+      "automatic_score": 0.5133060812950134,
+      "automatic_correct": true,
+      "known_crop_label": "strawberry__leaf_scorch",
+      "known_crop_score": 0.5133060812950134,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "strawberry__leaf_scorch",
+          "score": 0.5133060812950134
+        },
+        {
+          "label": "blueberry__scorch",
+          "score": 0.34901922941207886
+        },
+        {
+          "label": "sorghum__rust",
+          "score": 0.10884377360343933
+        }
+      ]
+    },
+    {
+      "filename": "06-medium-cucumber-bacterial-wilt.jpg",
+      "sha256": "521a3a3067a19d5a5751d4aaccca29bb177af8273ec11f15add63689bc33dcd9",
+      "source_label": "cucumber__bacterial_wilt",
+      "automatic_label": "cucumber__bacterial_wilt",
+      "automatic_score": 0.7057192325592041,
+      "automatic_correct": true,
+      "known_crop_label": "cucumber__bacterial_wilt",
+      "known_crop_score": 0.7057192325592041,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "cucumber__bacterial_wilt",
+          "score": 0.7057192325592041
+        },
+        {
+          "label": "zucchini__bacterial_wilt",
+          "score": 0.08285683393478394
+        },
+        {
+          "label": "wheat__powdery_mildew",
+          "score": 0.06811589002609253
+        }
+      ]
+    },
+    {
+      "filename": "07-medium-wheat-septoria-blotch.jpg",
+      "sha256": "326c922e29c4a13e849aad97746af763a6fa4575d6798f52fe55c85de28da8c5",
+      "source_label": "wheat__septoria_blotch",
+      "automatic_label": "wheat__septoria_blotch",
+      "automatic_score": 0.6732338666915894,
+      "automatic_correct": true,
+      "known_crop_label": "wheat__septoria_blotch",
+      "known_crop_score": 0.6732338666915894,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "wheat__septoria_blotch",
+          "score": 0.6732338666915894
+        },
+        {
+          "label": "rice__sheath_blight",
+          "score": 0.24461416900157928
+        },
+        {
+          "label": "corn__northern_leaf_blight",
+          "score": 0.027244839817285538
+        }
+      ]
+    },
+    {
+      "filename": "08-medium-tomato-yellow-leaf-curl-virus.jpg",
+      "sha256": "8ebbbc0dad43e812f4f097c7a8842f1bcec62464b5e7bea043a037859b1166a1",
+      "source_label": "tomato__yellow_leaf_curl_virus",
+      "automatic_label": "zucchini__yellow_mosaic_virus",
+      "automatic_score": 0.5046127438545227,
+      "automatic_correct": false,
+      "known_crop_label": "tomato__yellow_leaf_curl_virus",
+      "known_crop_score": 0.26589617133140564,
+      "known_crop_correct": true,
+      "top_three": [
+        {
+          "label": "zucchini__yellow_mosaic_virus",
+          "score": 0.5046127438545227
+        },
+        {
+          "label": "tomato__yellow_leaf_curl_virus",
+          "score": 0.26589617133140564
+        },
+        {
+          "label": "carrot__alternaria_leaf_blight",
+          "score": 0.06110885366797447
+        }
+      ]
+    },
+    {
+      "filename": "09-low-apple-black-rot.jpg",
+      "sha256": "f5fcc889e4f4c915eb4788d378a0721d7b1c4566767915336d536dd2be23c7f5",
+      "source_label": "apple__black_rot",
+      "automatic_label": "grape__leaf_spot",
+      "automatic_score": 0.42069610953330994,
+      "automatic_correct": false,
+      "known_crop_label": "apple__rust",
+      "known_crop_score": 0.235637366771698,
+      "known_crop_correct": false,
+      "top_three": [
+        {
+          "label": "grape__leaf_spot",
+          "score": 0.42069610953330994
+        },
+        {
+          "label": "apple__rust",
+          "score": 0.235637366771698
+        },
+        {
+          "label": "grape__downy_mildew",
+          "score": 0.11775220930576324
+        }
+      ]
+    },
+    {
+      "filename": "10-low-bell-pepper-frogeye-leaf-spot.jpg",
+      "sha256": "b18eebdabf70b8343576a4924f470d9ea2951756b28a64efbedcf72662e6e997",
+      "source_label": "bell_pepper__frogeye_leaf_spot",
+      "automatic_label": "bell_pepper__bacterial_spot",
+      "automatic_score": 0.24217019975185394,
+      "automatic_correct": false,
+      "known_crop_label": "bell_pepper__bacterial_spot",
+      "known_crop_score": 0.24217019975185394,
+      "known_crop_correct": false,
+      "top_three": [
+        {
+          "label": "bell_pepper__bacterial_spot",
+          "score": 0.24217019975185394
+        },
+        {
+          "label": "soybean__bacterial_blight",
+          "score": 0.1991255134344101
+        },
+        {
+          "label": "cherry__leaf_spot",
+          "score": 0.12477472424507141
+        }
+      ]
+    }
+  ]
+}

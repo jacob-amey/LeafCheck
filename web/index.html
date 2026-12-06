@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>LeafCheck Regional</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#home" aria-label="LeafCheck home">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M20 4c-1 6-1 11-6 14a6 6 0 0 1-8-1 6 6 0 0 1 0-8c3-4 9-2 14-5Z"/>
+          <path d="M4 21c3-5 6-8 11-11" stroke-linecap="round"/>
+        </svg>
+        <strong>LeafCheck</strong><span>Western New York</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#history">History</a>
+        <a href="#crop-guide">Crop &amp; Disease Guide</a>
+        <a href="#info">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main-content" tabindex="-1">
+    <section class="page" id="home" aria-labelledby="home-title">
+      <h1 id="home-title" tabindex="-1">Check A Leaf</h1>
+      <p class="intro">Use a clear photo of one leaf on a plain background. Choose the plant if you know it to narrow the results.</p>
+
+      <div class="workspace" aria-label="Check a leaf">
+        <section aria-labelledby="photo-title">
+          <h2 id="photo-title">Leaf photo</h2>
+          <input id="photo" class="visually-hidden" type="file" aria-describedby="file-info"
+                 accept=".jpg,.jpeg,.png,.mpo,image/jpeg,image/png,image/mpo">
+          <div id="drop-zone" class="upload">
+            <img id="preview" alt="Selected leaf photo" hidden>
+            <div class="upload-actions">
+              <label for="photo" class="file-button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="choose-photo">Choose photo</span>
+              </label>
+              <span id="drop-hint" class="muted">or drop it here</span>
+              <button id="remove-photo" class="text-button" type="button" hidden>Remove</button>
+            </div>
+          </div>
+          <p id="file-info" class="file-info" aria-live="polite">JPEG or PNG · Up to 10 MB</p>
+
+          <fieldset id="context" disabled>
+            <legend class="visually-hidden">Optional photo details</legend>
+            <div class="field">
+              <label for="plant">Plant <span class="muted">(optional)</span></label>
+              <select id="plant" aria-describedby="plant-note"><option value="">Any plant</option></select>
+              <p class="hint" id="plant-note">Choose a plant to narrow the results.</p>
+            </div>
+            <details id="photo-options">
+              <summary>More options</summary>
+              <div class="field">
+                <label for="group">Crop group</label>
+                <select id="group"><option value="">All crop groups</option></select>
+              </div>
+              <div class="field">
+                <label for="condition">Disease or condition</label>
+                <select id="condition" aria-describedby="condition-note"><option value="">Any condition</option></select>
+                <p class="hint" id="condition-note">This filter limits the conditions shown; it does not confirm a disease.</p>
+              </div>
+            </details>
+            <p id="mode-note" class="callout" role="status">Automatic uses every supported crop and condition.</p>
+          </fieldset>
+          <button id="run" class="primary-button" type="button" disabled>Check photo</button>
+          <a id="view-results" class="view-results" href="#results-title" hidden>View results</a>
+          <p id="run-error" class="error" role="alert" hidden></p>
+          <button id="retry-status" class="text-button" type="button" hidden>Retry model connection</button>
+        </section>
+
+        <section class="results-panel" aria-labelledby="results-title">
+          <h2 id="results-title" tabindex="-1">Results</h2>
+          <p id="empty" class="empty" role="status">Check a photo to see the top matches and their scores.</p>
+          <div id="results" hidden>
+            <p class="results-meta" id="scope"></p>
+            <ol id="predictions" class="predictions"></ol>
+            <div id="scope-disagreement" class="callout" hidden>
+              <p id="automatic-note"></p>
+              <button id="use-automatic" class="text-button" type="button">Show unfiltered results</button>
+            </div>
+            <div class="confidence-panel">
+              <strong>Model confidence</strong> <span id="top-score" class="score"></span>
+              <p class="hint">A model score is not a confirmed diagnosis. Filters narrow the matches and keep the original scores.</p>
+            </div>
+            <p id="condition-resource" class="condition-resource" hidden></p>
+          </div>
+          <p id="history-notice" class="hint" role="status" hidden></p>
+          <p id="run-status" class="visually-hidden" role="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="history" aria-labelledby="history-title" hidden>
+      <h1 id="history-title" tabindex="-1">Review your past leaf scans</h1>
+      <p class="intro">Open a saved scan to see the original details and the model’s top matches.</p>
+      <div class="filters" id="history-filters" hidden>
+        <div class="field">
+          <label for="history-search">Search scans</label>
+          <input id="history-search" type="search" autocomplete="off" placeholder="Filename, crop or condition">
+        </div>
+        <div class="field">
+          <label for="history-crop">Crop</label>
+          <select id="history-crop"><option value="">All crops</option></select>
+        </div>
+        <div class="field">
+          <label for="history-condition">Condition</label>
+          <select id="history-condition"><option value="">All conditions</option></select>
+        </div>
+        <div class="field">
+          <label for="history-mode">Mode</label>
+          <select id="history-mode">
+            <option value="">All modes</option>
+            <option value="automatic">Automatic</option>
+            <option value="guided">Filtered</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="history-sort">Sort</label>
+          <select id="history-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+        </div>
+      </div>
+      <div class="actions" id="history-actions" hidden>
+        <button class="text-button" id="history-export" type="button">Export history (JSON)</button>
+        <button class="text-button danger" id="history-clear" type="button">Clear history</button>
+      </div>
+      <p id="history-message" class="hint" role="status"></p>
+      <ul id="history-list" class="guide-list history-list"></ul>
+      <div id="history-pagination" class="actions" role="group" aria-label="History pages" hidden>
+        <button id="history-previous" class="secondary-button" type="button">Previous</button>
+        <span id="history-page" class="hint" role="status"></span>
+        <button id="history-next" class="secondary-button" type="button">Next</button>
+      </div>
+      <dialog id="clear-dialog" aria-labelledby="clear-title">
+        <form method="dialog">
+          <h2 id="clear-title">Clear scan history?</h2>
+          <p>All saved scans in this browser will be removed. Export a backup first if you need to keep them.</p>
+          <div class="actions">
+            <button class="secondary-button" value="cancel" autofocus>Cancel</button>
+            <button class="primary-button" value="clear">Clear history</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <section class="page" id="crop-guide" aria-labelledby="guide-title" hidden>
+      <h1 id="guide-title" tabindex="-1">Crop &amp; Disease Guide</h1>
+      <p class="intro">Look up a plant’s notes and compare its leaf symptoms.</p>
+
+      <section class="content-section" aria-labelledby="crop-reference-title">
+        <h2 id="crop-reference-title">Crop Guide</h2>
+        <div class="field guide-field">
+          <label for="guide-plant">Plant</label>
+          <select id="guide-plant" disabled><option value="">Choose a plant</option></select>
+        </div>
+        <p id="guide-count" class="hint" role="status"></p>
+        <div id="guide-crop" class="reference-note" hidden></div>
+
+        <details id="guide-browse">
+          <summary>Browse regional and garden crops</summary>
+          <div class="filters">
+            <div class="field">
+              <label for="guide-mode">Crop list</label>
+              <select id="guide-mode">
+                <option value="regional">Regional crops by reported acreage</option>
+                <option value="garden">Garden and farm-market crops</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guide-search">Search the crop list</label>
+              <input id="guide-search" type="search" autocomplete="off" placeholder="For example, apple">
+            </div>
+          </div>
+          <p id="guide-method" class="hint"></p>
+          <p id="guide-regional-count" class="hint" role="status"></p>
+          <ul id="guide-list" class="guide-list"></ul>
+          <p id="guide-sources" class="hint"></p>
+        </details>
+      </section>
+
+      <section class="content-section" aria-labelledby="disease-reference-title">
+        <h2 id="disease-reference-title">Disease Guide</h2>
+        <div class="field guide-field">
+          <label for="guide-condition">Disease or condition</label>
+          <select id="guide-condition" disabled><option value="">Choose a plant first</option></select>
+        </div>
+        <div id="guide-disease" class="reference-note"></div>
+        <button id="guide-retry" class="text-button" type="button" hidden>Retry guide loading</button>
+        <p class="hint">For a confirmed diagnosis, contact the <a href="https://plantclinic.cornell.edu/">Cornell Plant Disease Diagnostic Clinic</a> or read its <a href="https://plantclinic.cornell.edu/services/collection-tips/">sample collection guidance</a>.</p>
+      </section>
+    </section>
+
+    <section class="page" id="info" aria-labelledby="info-title" hidden>
+      <h1 id="info-title" tabindex="-1">About the LeafCheck project</h1>
+      <p class="intro">Jacob and Demetre built LeafCheck for a SUNY Brockport machine learning project, for local farmers and growers.</p>
+      <div class="about-layout">
+        <div class="about-main">
+          <section class="content-section" aria-labelledby="about-purpose-title">
+            <h2 id="about-purpose-title">Built for Western New York growers</h2>
+            <p>LeafCheck helps farmers and gardeners compare leaf photos with crop and condition labels supported by the model. The <a href="#crop-guide">Crop &amp; Disease Guide</a> includes growing notes, leaf symptoms, and reported crop acreage for Western New York and the Finger Lakes.</p>
+          </section>
+
+          <section class="content-section" aria-labelledby="about-use-title">
+            <h2 id="about-use-title">How to use LeafCheck</h2>
+            <ol class="steps">
+              <li>Go to <a href="#home">Home</a> and choose a clear JPEG or PNG of one leaf.</li>
+              <li>Choose the plant if you know it. Use <strong>More options</strong> to narrow the crop group or condition.</li>
+              <li>Select <strong>Check photo</strong>, then use the <a href="#crop-guide">Crop &amp; Disease Guide</a> to compare the results with visible symptoms.</li>
+            </ol>
+          </section>
+
+          <section class="content-section" aria-labelledby="about-open-title">
+            <h2 id="about-open-title">How to open LeafCheck</h2>
+            <p>Install Python 3.14 first, then follow the instructions for your computer.</p>
+            <div class="about-platforms">
+              <section class="about-platform" aria-labelledby="about-pc-title">
+                <h3 id="about-pc-title">PC (Windows)</h3>
+                <p>Open Terminal in the app folder and run:</p>
+                <pre><code>py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt</code></pre>
+                <p>Then double-click <code>Launch Regional Web App.bat</code>. Use this file each time you want to open LeafCheck.</p>
+              </section>
+              <section class="about-platform" aria-labelledby="about-mac-title">
+                <h3 id="about-mac-title">Mac</h3>
+                <p>For the first setup, open Terminal in the app folder and run:</p>
+                <pre><code>python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt</code></pre>
+                <p>Then double-click <code>Launch Regional Web App.command</code>. Use this file each time you want to open LeafCheck.</p>
+              </section>
+            </div>
+            <p class="hint">Keep Terminal open while using the app. Press Control-C in that window to stop it.</p>
+          </section>
+        </div>
+
+        <aside class="about-sidebar" aria-label="Project contacts and model information">
+          <section class="content-section" id="project-contact" aria-labelledby="about-contact-title">
+            <h2 id="about-contact-title">Contact the team</h2>
+            <p>Questions, feedback, or a problem with the app? Email either of us.</p>
+            <ul class="about-contacts">
+              <li><strong>Jacob</strong><a href="mailto:jamey1@brockport.edu">jamey1@brockport.edu</a></li>
+              <li><strong>Demetre</strong><a href="mailto:dburt3@brockport.edu">dburt3@brockport.edu</a></li>
+            </ul>
+            <p><a href="https://github.com/jacob-amey/ML-Final-Project">Visit the LeafCheck project repository</a></p>
+          </section>
+
+          <section class="content-section" aria-labelledby="about-model-title">
+            <h2 id="about-model-title">About the model</h2>
+            <p class="hint" id="model-facts" role="status">Loading the verified model details…</p>
+            <p>Model confidence is the score for a possible match. Use the <a href="#crop-guide">Crop &amp; Disease Guide</a> to help check the result.</p>
+            <details class="about-details">
+              <summary>Model specifications</summary>
+              <dl class="facts" id="model-specs"></dl>
+              <p><a id="model-download" href="/api/model/checkpoint" download hidden>Download primary checkpoint (.pt)</a></p>
+              <p class="hint">This is one set of weights. Reproducing the app’s predictions also requires the other three ensemble members, configuration, and scoring policy in <code>models/regional/</code>.</p>
+            </details>
+            <details class="about-details">
+              <summary>How we measured performance</summary>
+              <p>Validation accuracy measures how often the model’s top prediction matched the known label in a labeled dataset.</p>
+              <p id="model-validation" hidden></p>
+              <p id="model-test" hidden>The historical test split was excluded from this refinement after prior exposure. Field accuracy for independently labeled Western New York photos remains unverified.</p>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>Photos are processed locally on this machine. Scan history stays in this browser.</span>
+    <span class="system-line" role="status">System status – <strong id="model-status">Initializing</strong></span>
+  </footer>
+</body>
+</html>
