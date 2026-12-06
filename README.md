@@ -51,16 +51,6 @@ If startup fails, check the Python installation, supplied dependency configurati
 Upload a clear leaf photograph (maximum 10 MiB and 25 megapixels), optionally select known plant information, and submit it for analysis. Filters narrow the displayed candidates without increasing their original model scores.
 
 ## Architecture
-
-```mermaid
-flowchart LR
-    A[Browser frontend] --> B[Local Python HTTP server]
-    B --> C[Image preprocessing]
-    C --> D[Four-member CNN ensemble]
-    D --> E[Score aggregation and class-prior adjustment]
-    E --> A
-```
-
 - **Frontend:** HTML, CSS, and JavaScript in `web/`; handles navigation, uploads, filters, result presentation, educational content, and browser-local history.
 - **Backend:** Python HTTP server; validates images, loads model weights, performs inference, and returns structured results.
 - **Machine learning:** PyTorch; custom residual CNNs, test-time augmentation, ensemble averaging, and class-prior adjustment.
