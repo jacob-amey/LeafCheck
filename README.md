@@ -31,13 +31,6 @@ From the project directory, launch the application:
 open "Launch Regional Web App.command"
 ```
 
-Alternatively, open the launcher in Finder. If its executable permission is missing, run:
-
-```bash
-chmod +x "Launch Regional Web App.command"
-./"Launch Regional Web App.command"
-```
-
 ### Windows
 
 Use the included Windows launcher and follow its startup instructions. Native Windows execution has not yet been independently verified.
@@ -129,21 +122,6 @@ Without class-prior adjustment, the same ensemble achieved 92.37% accuracy and 0
 External results demonstrate substantial distribution shift; development accuracy is not an estimate of Western New York field accuracy.
 
 **Software verification:** 20 Python HTTP tests and 7 JavaScript tests passed in the final release audit. Ten credited demonstration photos reproduced the recorded scores, with 7/10 automatic matches and 8/10 matches when the reference crop was supplied. A fresh browser automation run encountered a WebKit startup failure; native Windows testing remains outstanding.
-
-## Reproducibility and Academic Materials
-
-The companion project materials document the training and inference configurations, dataset manifest, source inventory, per-class metrics, confusion matrix, external evaluation, software tests, release checksums, proposal, final report, and presentation. The full raw and prepared datasets require instructor-approved access and confirmation of redistribution rights.
-
-## Limitations and Future Work
-
-LeafCheck is an educational screening prototype, not a confirmed disease diagnosis. Confidence scores are not guaranteed probabilities of correctness, and unsupported conditions may receive high scores. Future work includes independently labeled regional field data, better representation of rare diseases, confidence calibration, and improved out-of-distribution detection.
-
-## Project Team and AI Disclosure
-
-- **Jacob Amey:** Regional dataset, modeling, evaluation, and Python integration workstream.
-- **Demetre:** Interface design and user workflow workstream.
-
-OpenAI Codex assisted with dataset auditing, code development, training experiments, evaluation, testing, and academic documentation. Outputs were checked through source inspection, metric recomputation, artifact checksums, fresh inference, and application tests. Individual contributions and the complete AI tool inventory should be confirmed in the final course submission.
 
 ## References and Data Sources
 
