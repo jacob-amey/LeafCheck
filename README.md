@@ -28,12 +28,18 @@ cd LeafCheck
 From the project directory, launch the application:
 
 ```bash
-open "Launch Regional Web App.command"
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+./"Launch Regional Web App.command"
 ```
 
 ### Windows
 
-Use the included Windows launcher and follow its startup instructions. Native Windows execution has not yet been independently verified.
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+& ".\Launch Regional Web App.bat"
+
+Use the included Windows launcher and follow its startup instructions.
 
 Open the local address displayed by the launcher and keep the Python server running while using the application. Press `Ctrl+C` in the server terminal to stop it.
 
