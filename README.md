@@ -35,10 +35,11 @@ python3.14 -m venv .venv
 
 ### Windows
 
+```bash
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 & ".\Launch Regional Web App.bat"
-
+```
 Use the included Windows launcher and follow its startup instructions.
 
 Open the local address displayed by the launcher and keep the Python server running while using the application. Press `Ctrl+C` in the server terminal to stop it.
