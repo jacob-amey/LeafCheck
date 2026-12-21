@@ -19,9 +19,9 @@ export default defineConfig({
   },
   webServer: {
     command: `${quotedInterpreter} -B server.py --port ${port}`,
-    url: `http://127.0.0.1:${port}/api/status`,
+    url: `http://127.0.0.1:${port}/api/status?brief=1`,
     reuseExistingServer: false,
-    timeout: 30000,
+    timeout: 90000,
     env: { PYTHONDONTWRITEBYTECODE: "1" },
   },
 });

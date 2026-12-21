@@ -23,3 +23,5 @@ jobs:
       - run: npm test
       - run: npx playwright install webkit
       - run: npm run test:browser
+        env:
+          DEBUG: pw:webserver
