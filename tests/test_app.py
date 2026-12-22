@@ -106,7 +106,7 @@ class RegionalAppTests(unittest.TestCase):
             self.assertEqual(validation[key], expected)
         self.assertAlmostEqual(validation["weighted_f1"], 0.921944, places=6)
         with self.response("/") as response:
-            self.assertIn("<title>LeafCheck Regional</title>", response.read().decode())
+            self.assertIn("<title>LeafCheck — Plant health, made practical</title>", response.read().decode())
 
     def test_automatic_matches_standalone(self):
         image = DEMO_PHOTOS / "01-high-soybean-downy-mildew.jpg"

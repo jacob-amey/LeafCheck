@@ -3,10 +3,11 @@
 **Plant Health Classification and an Interactive Application**  
 SUNY Brockport · Fall 2026 · Jacob and Demetre
 
-**Release Repository:** [jacob-amey/LeafCheck](https://github.com/jacob-amey/LeafCheck)
-**Original Work Repository:** [jacob-amey/LeafCheck](https://github.com/jacob-amey/ML-Final-Project) (dev and regional branches)
+[Run the release](#getting-started) · [Demo photos and results](LeafCheck%20Regional%20Demo%20Photos/README.md) · [Research history](https://github.com/jacob-amey/ML-Final-Project/tree/regional)
 
-LeafCheck Regional is a locally hosted plant health classification application designed with Western New York agriculture in mind. A custom PyTorch CNN ensemble identifies supported crops and health conditions from leaf photographs, while a browser interface provides predictions, confidence scores, scan history, and crop and disease information.
+Jacob Amey and Demetre worked on LeafCheck at SUNY Brockport. The local application combines four PyTorch models to rank 125 crop and condition labels. Its grouped development validation accuracy was **92.17%** with **0.7528 macro F1**. Accuracy was **4.17% to 18.37%** across three external cohorts. Performance on independently collected Western New York photos remains unknown.
+
+**Project history.** The [research record](https://github.com/jacob-amey/ML-Final-Project/blob/regional/docs/contributions.md) describes the planned team roles and AI assistance during development. [Windows launcher changes](https://github.com/jacob-amey/LeafCheck/commit/ac8571a) and the [frontend update](https://github.com/jacob-amey/LeafCheck/commit/5629a5c) show examples of work on the release.
 
 | Supported crops | Classification labels | Dataset images | Validation accuracy | Macro F1 |
 |---:|---:|---:|---:|---:|
@@ -88,7 +89,7 @@ Regional crop selection was informed by the USDA 2022 Census of Agriculture, inc
 |---|---:|---:|
 | Training | 60,513 | 29,886 |
 | Development validation | 15,497 | 6,446 |
-| Reserved test | 7,972 | 3,059 |
+| Historical test (previously exposed, excluded from this refinement) | 7,972 | 3,059 |
 | **Total** | **83,982** | **39,391** |
 
 Recorded group IDs, file hashes, and orientation-invariant pixel hashes were checked for cross-partition overlap. Incomplete original capture metadata limits the independence these checks can establish.
@@ -106,7 +107,7 @@ Recorded group IDs, file hashes, and orientation-invariant pixel hashes were che
 | Macro F1 | **0.7528** |
 | Weighted F1 | 0.9219 |
 
-Without class-prior adjustment, the same ensemble achieved 92.37% accuracy and 0.7486 macro F1. The deployed configuration trades a small amount of accuracy for improved macro F1 and recall. The reserved test partition was not used for these reported results.
+Without class-prior adjustment, the same ensemble achieved 92.37% accuracy and 0.7486 macro F1. The deployed configuration trades a small amount of accuracy for improved macro F1 and recall. The previously exposed historical test split was excluded from this refinement.
 
 ### External evaluation
 
@@ -118,7 +119,11 @@ Without class-prior adjustment, the same ensemble achieved 92.37% accuracy and 0
 
 External results demonstrate substantial distribution shift; development accuracy is not an estimate of Western New York field accuracy.
 
-**Software verification:** 20 Python HTTP tests and 7 JavaScript tests passed in the final release audit. Ten credited demonstration photos reproduced the recorded scores, with 7/10 automatic matches and 8/10 matches when the reference crop was supplied. A fresh browser automation run encountered a WebKit startup failure; native Windows testing remains outstanding.
+## Reproduce the software checks
+
+Use Python 3.14 with `requirements-lock.txt` installed in the project virtual environment. From the root on macOS, run `.venv/bin/python -m unittest discover -s tests`. On Windows, use `.\.venv\Scripts\python.exe -m unittest discover -s tests`.
+
+With Node.js 24, run `npm ci` and `npm test`. For the separate browser suite, run `npx playwright install webkit` and `npm run test:browser`. See [the ten-photo replay](LeafCheck%20Regional%20Demo%20Photos/README.md) for examples. These photos illustrate behavior and cannot establish field accuracy. Native Windows verification remains outstanding.
 
 ## References and Data Sources
 
